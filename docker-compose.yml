@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  streama:
+    image: deathwalker66/streama
+    container_name: DEV.Streama
+    hostname: dev-streama
+    volumes:
+      - type: bind
+        source: /mnt/Dock/Com
+        target: /COM
+      - type: bind
+        source: ./SCP
+        target: /SCP
+      - type: bind
+        source: /mnt/CWDIR-DOWNLOADS
+        target: /opt/Streama/Videos
+      - type: bind
+        source: ./CFG/streama/application.yml
+        target: /opt/Streama/application.yml
+    ports:
+      - target: 22
+        published: 33322
+        protocol: tcp
+        mode: host
+      - target: 8080
+        published: 33380
+        protocol: tcp
+        mode: host
+    networks:
+      - catnet
+    env_file:
+      - .env
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  catnet:
+    name: catnet
+    external: true
